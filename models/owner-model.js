@@ -1,23 +1,31 @@
-const mongoose = require ('mongoose')
+const mongoose = require('mongoose');
 
-
-
-const ownerSchema  = mongoose.Schema({
+const ownerSchema = new mongoose.Schema({
     fullname: {
-        type:StaticRange,
-       minLength:3,
-       trim: true,
+        type: String,
+        minLength: 3,
+        trim: true,
     },
-    email: String,
-    password : String,
-
-    products :{
-        type:Array,
-        default:[],
+    email: {
+        type: String,
+        required: true,
+        unique: true,
     },
-    gstin:String,
-    picture:String,
-})
+    password: {
+        type: String,
+        required: true,
+    },
+    products: {
+        type: Array,
+        default: [],
+    },
+    gstin: {
+        type: String,
+    },
+    image: {   // ✅ picture ki jagah image rakho
+        data: Buffer,
+        contentType: String
+    }
+});
 
-
-module.export = mongoose.Schema("owner",ownerSchema);
+module.exports = mongoose.model("Owner", ownerSchema);

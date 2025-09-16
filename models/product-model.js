@@ -1,16 +1,15 @@
-const mongoose = require('mongoose')
+const mongoose = require('mongoose');
 
-const productSchema = mongoose.Schema({
-  image:String,
-  name:String,
-  price:Number,
-  discount:{
-    type:Number,
-  }, 
-     bgcolor:String,
-    panecolor:String,
-    textcolor:String
-})
+const productSchema = new mongoose.Schema({
+  image: Buffer,
+  name: String,
+  price: Number,
+  discount: {
+    type: Number,
+  },
+  bgcolor: String,
+  panelcolor: String,  // ✅ spelling fix
+  textcolor: String,
+});
 
-
-module.export =  mongoose.model("user",productSchema)
+module.exports = mongoose.model("Product", productSchema); // ✅ sahi export

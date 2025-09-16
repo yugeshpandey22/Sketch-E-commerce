@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scatch</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="font-['helvetica_now_display'] bg-gray-100">
+    <nav class="w-full fixed top-0 left-0 bg-white shadow px-5 py-3 flex justify-between items-center z-50">
+        <h3 class="text-xl font-bold">Scatch</h3>
+
+        <% var loggedin = typeof loggedin !== "undefined" ? loggedin : true; %>
+        <% if (loggedin) { %>
+            <div class="flex gap-5">
+                <a href="/shop" class="hover:text-blue-600">Shop</a>
+                <a href="/cart" class="hover:text-blue-600">Cart</a>
+                <a href="/account" class="hover:text-blue-600">My Account</a>
+                <a href="/logout" class="text-red-700 hover:text-red-500">Log Out</a>
+            </div>
+        <% } %>
+    </nav>
+
+    <div class="pt-20">
+        <!-- Page content goes here -->
+    </div>
+</body>
+
+</html>

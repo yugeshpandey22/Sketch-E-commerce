@@ -1,0 +1,41 @@
+<%- include('./partials/header') %>
+
+<div class="max-w-lg mx-auto mt-10 p-6 bg-white shadow rounded">
+  <h2 class="text-2xl font-bold mb-4">Edit Owner</h2>
+
+  <% if(success && success.length > 0){ %>
+    <div class="bg-green-200 text-green-800 p-2 rounded mb-4"><%= success[0] %></div>
+  <% } %>
+  <% if(error && error.length > 0){ %>
+    <div class="bg-red-200 text-red-800 p-2 rounded mb-4"><%= error[0] %></div>
+  <% } %>
+
+  <form action="/owners/edit/<%= owner._id %>" method="POST" enctype="multipart/form-data">
+    <label class="block mb-2">Full Name</label>
+    <input class="w-full border p-2 mb-4" type="text" name="fullname" value="<%= owner.fullname %>" required>
+
+    <label class="block mb-2">Email</label>
+    <input class="w-full border p-2 mb-4" type="email" name="email" value="<%= owner.email %>" required>
+
+    <label class="block mb-2">Password</label>
+    <input class="w-full border p-2 mb-4" type="text" name="password" value="<%= owner.password %>" required>
+
+    <label class="block mb-2">GSTIN</label>
+    <input class="w-full border p-2 mb-4" type="text" name="gstin" value="<%= owner.gstin %>">
+
+    <label class="block mb-2">Current Image</label><br>
+    <% if(owner.image && owner.image.data){ %>
+      <img src="data:<%= owner.image.contentType %>;base64,<%= owner.image.data.toString('base64') %>" 
+           width="120" class="mb-4">
+    <% } else { %>
+      <p class="text-gray-500 mb-4">No image uploaded</p>
+    <% } %>
+
+    <label class="block mb-2">Upload New Image</label>
+    <input class="w-full border p-2 mb-4" type="file" name="image">
+
+    <button class="bg-blue-600 text-white px-4 py-2 rounded" type="submit">Update</button>
+  </form>
+</div>
+
+<%- include('./partials/footer') %>

@@ -3,26 +3,42 @@ const app = express();
 
 const cookieParser = require('cookie-parser');
 const path = require('path');
-
+const expressSession = require('express-session')
+const flash = require("connect-flash")
 const ownersRouter = require('./routes/ownersRouter')
 const usersRouter = require('./routes/usersRouter')
 const productsRouter = require('./routes/productsRouter')
+const indexRouter= require('./routes/index')
+const { logout } = require('./controllers/authController'); // ✅ ye line add karo
 
+require("dotenv").config(); 
 const db = require('./config/mongoose-connection.js')
 
 // middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, "public"))); // ✅ 'cookie.static' nahi, 'express.static' hoga
+app.use(express.static(path.join(__dirname, "public")));
+app.use(cookieParser());
+   
+app.use(
+    expressSession({
+        resave: false,
+        saveUninitialized: false,
+        secret: process.env.EXPRESS_SESSION_SECRET,
+    })
+);
 
-app.use(cookieParser()); // ✅ cookieParser ko use karna zaruri hai
+app.use(flash());
 
-app.set("view engine", "ejs"); // ✅ ejs ko string me likhna hoga
+app.set("view engine", "ejs");
 
+app.use("/", indexRouter)
+app.use('/owners', ownersRouter)
+app.use('/users', usersRouter)
+app.use('/products', productsRouter)
 
-app.use('/owners',ownersRouter)
-app.use('/users',usersRouter)
-app.use('/products',productsRouter)
+// ✅ Global logout shortcut
+app.get("/logout", logout);
 
 app.listen(3000, () => {
     console.log("Server running on http://localhost:3000");

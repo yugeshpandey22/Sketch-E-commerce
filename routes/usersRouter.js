@@ -1,8 +1,20 @@
-const express = require('express');
+// routes/usersRouter.js
+const express = require("express");
 const router = express.Router();
+const {
+  registerUser,
+  loginUser,
+  logout, // ✅ correct import
+} = require('../controllers/authController');
 
-router.get('/', function (req, res) {
-    res.send('het - users');
+router.get("/", function (req, res) {
+  res.send("het - users");
 });
 
-module.exports = router; // ✅ correct
+router.post("/register", registerUser);
+router.post("/login", loginUser);
+
+// ✅ Logout route fixed
+router.get("/logout", logout); // click → logout + redirect main page
+
+module.exports = router;
